@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a2540" />
+    <meta
+      name="description"
+      content="מפת תחבורה ותכנון של השרון הדרומי. צפייה בשכבות GIS והוספת קבצי Shapefile ו־GeoJSON."
+    />
+    <title>דרום השרון · HQA</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" crossorigin src="./assets/index-DRvpYMFP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ZXrNhrxe.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="דרום השרון — דף הבית"
+        ><span class="brand-mark">HQA</span
+        ><span>דרום השרון<small>תחבורה · תכנון · מרחב</small></span></a
+      >
+      <button id="open-import" class="primary">＋ הוספת שכבה</button>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar" aria-label="ניהול שכבות">
+        <div class="sidebar-heading">
+          <div>
+            <h1>שכבות מידע <span id="layer-count">0</span></h1>
+          </div>
+          <button
+            id="toggle-panel"
+            class="icon-button"
+            aria-label="צמצום רשימת השכבות"
+            aria-expanded="true"
+          >
+            −
+          </button>
+        </div>
+        <div id="panel-body">
+          <label class="search"
+            ><span aria-hidden="true">⌕</span
+            ><input
+              id="search"
+              type="search"
+              placeholder="חיפוש שכבה…"
+              aria-label="חיפוש שכבות"
+          /></label>
+          <div class="list-heading">
+            <span>שכבות במפה</span
+            ><button id="hide-all" class="text-button">הסתרת הכול</button>
+          </div>
+          <div id="layers" class="layer-list" aria-label="רשימת שכבות"></div>
+          <div id="empty" class="empty" hidden>אין שכבות התואמות לחיפוש.</div>
+        </div>
+        <footer class="sidebar-footer">
+          <span class="status-dot"></span>קבצים שנוספו נשארים בדפדפן בלבד
+        </footer>
+      </aside>
+
+      <section class="map-area" aria-label="מפה אינטראקטיבית">
+        <div id="map"></div>
+        <select id="city-picker" aria-label="בחירת עיר"><option value="">בחירת עיר</option></select>
+        <div id="city-hint" hidden></div>
+        <aside id="city-panel" class="feature-panel" aria-label="מידע על העיר" hidden>
+          <div class="feature-heading"><h2 id="city-name"></h2>
+            <button id="city-close" class="icon-button" aria-label="חזרה למבט אזורי">×</button>
+          </div>
+          <div id="city-layers"></div>
+          <div id="city-info"></div>
+        </aside>
+        <div id="drop-overlay" hidden>
+          <span>＋</span><strong>שחררו את הקבצים כאן</strong
+          ><small>Shapefile ZIP · קבצים נלווים · GeoJSON</small>
+        </div>
+        <aside id="feature" class="feature-panel" aria-label="פרטי פריט" hidden>
+          <div class="feature-heading">
+            <span class="eyebrow">פרטי פריט</span
+            ><button
+              id="close-feature"
+              class="icon-button"
+              aria-label="סגירת פרטי פריט"
+            >
+              ×
+            </button>
+          </div>
+          <h2 id="feature-title"></h2>
+          <p id="feature-layer"></p>
+          <dl id="feature-properties"></dl>
+        </aside>
+        <div id="map-warning" class="map-warning" role="status" hidden></div>
+        <div class="map-bottom">
+          <span id="coordinates" dir="ltr">34.88° E · 32.18° N</span
+          ><span>נתוני תכנון משוחזרים מסומנים כמקורבים</span>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="import-dialog" aria-labelledby="import-title">
+      <div class="dialog-heading">
+        <span class="eyebrow">הוספת מידע</span
+        ><button id="close-import" class="icon-button" aria-label="סגירה">
+          ×
+        </button>
+      </div>
+      <h2 id="import-title">השכבות שלכם, על המפה</h2>
+      <p>גררו קבצים לחלון או בחרו אותם מהמחשב.</p>
+      <label id="file-drop" class="file-drop"
+        ><span aria-hidden="true">↥</span
+        ><strong>בחירת קבצים או גרירה לכאן</strong
+        ><small>ZIP של Shapefile או GeoJSON</small
+        ><input
+          id="files"
+          type="file"
+          multiple
+          accept=".zip,.shp,.shx,.dbf,.prj,.cpg,.geojson,.json"
+      /></label>
+      <p class="import-help">
+        Shapefile: צרפו יחד קובצי <bdi>.shp + .prj</bdi> ואת קובצי
+        <bdi>.dbf / .cpg</bdi> לשמירת מאפיינים וקידוד. אפשר להוסיף כמה שכבות
+        באותה פעולה.
+      </p>
+      <div class="privacy-note">
+        הקבצים נקראים במחשב שלכם. הם אינם מועלים לשרת ונמחקים מהמפה ברענון הדף.
+      </div>
+    </dialog>
+    <div
+      id="messages"
+      class="messages"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden
+    >
+      <span id="message-text"></span
+      ><button id="close-message" class="icon-button" aria-label="סגירת הודעה">
+        ×
+      </button>
+    </div>
+  </body>
+</html>
