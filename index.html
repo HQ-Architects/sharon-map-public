@@ -10,8 +10,8 @@
     />
     <title>דרום השרון · HQA</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <script type="module" crossorigin src="./assets/index-C3HwJLn5.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B6uX9vYP.css">
+    <script type="module" crossorigin src="./assets/index-DHpM7F_z.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DSU77o-U.css">
   </head>
   <body>
     <header class="topbar">
@@ -19,6 +19,7 @@
         ><span class="brand-mark">HQA</span
         ><span>דרום השרון<small>תחבורה · תכנון · מרחב</small></span></a
       >
+      <button class="text-button" id="requests-btn" hidden>כניסת מנהל</button>
       <button id="open-import" class="primary">＋ הוספת שכבה</button>
     </header>
 
@@ -105,6 +106,12 @@
       </div>
       <h2 id="import-title">השכבות שלכם, על המפה</h2>
       <p>גררו קבצים לחלון או בחרו אותם מהמחשב.</p>
+      <fieldset id="storage-mode" hidden>
+        <legend>איך לשמור את השכבה?</legend>
+        <label><input type="radio" id="temporary" name="storage" checked> שכבה זמנית</label>
+        <label><input type="radio" id="permanent" name="storage" disabled> שכבה קבועה</label>
+        <small id="permanent-text">שליחת שכבה לאישור מנהל ללא התחברות</small>
+      </fieldset>
       <label id="file-drop" class="file-drop"
         ><span aria-hidden="true">↥</span
         ><strong>בחירת קבצים או גרירה לכאן</strong
@@ -120,9 +127,32 @@
         <bdi>.dbf / .cpg</bdi> לשמירת מאפיינים וקידוד. אפשר להוסיף כמה שכבות
         באותה פעולה.
       </p>
-      <div class="privacy-note">
-        הקבצים נקראים במחשב שלכם. הם אינם מועלים לשרת ונמחקים מהמפה ברענון הדף.
+      <div class="privacy-note" id="storage-help">ברירת המחדל היא שכבה זמנית. השכבות נשארות בדפדפן בלבד עד לרענון.</div>
+      <div id="chosen-files" hidden><p id="chosen-names"></p><button type="button" class="primary" id="continue-import">המשך</button></div>
+    </dialog>
+    <dialog id="inbox" class="review">
+      <form method="dialog" class="dialog-heading"><strong>בקשות לשכבות קבועות</strong><button class="icon-button" aria-label="סגירה">×</button></form>
+      <div id="demo" hidden>ניסוי מקומי בלבד · ללא שליחת דוא״ל
+        <select id="demo-role"><option value="editor">עורך</option><option value="admin">מנהל מערכת</option></select>
       </div>
+      <div id="signin"></div><p id="role-name"></p><div id="inbox-error" role="alert"></div><div id="requests-list"></div>
+    </dialog>
+    <dialog id="proposal" class="review">
+      <div class="dialog-heading"><strong id="proposal-heading"></strong><button class="icon-button" id="cancel-proposal" aria-label="סגירה">×</button></div>
+      <p id="proposal-description"></p>
+      <label>שם השכבה<input id="proposal-name" maxlength="100"></label>
+      <label>קבוצת שכבות<select id="proposal-group">
+        <option value="shared">שכבות משותפות</option><option value="transport">תחבורה</option><option value="planning">תכנון עתידי</option><option value="population-density">צפיפות אוכלוסייה</option><option value="city-plans">תוכניות מקודמות</option>
+      </select></label>
+      <label>צבע<input id="proposal-color" type="color"></label>
+      <p id="proposal-fields"></p>
+      <div class="privacy-note">לאחר אישור יוכלו כולם לצפות בשכבה ולהוריד אותה עם כל השדות. אין לשלוח מידע חסוי.</div>
+      <button class="text-button" id="view-on-map">תצוגה מקדימה במפה</button>
+      <div id="decisions"><textarea id="decision-note" placeholder="הערה לעורך (נדרשת להחזרה לתיקון)" maxlength="500"></textarea>
+        <button class="text-button" data-action="returned">החזרה לתיקונים</button>
+        <button class="text-button" data-action="rejected">דחייה</button></div>
+      <div id="proposal-error" role="alert"></div>
+      <button class="primary" id="publish" data-action="published">שליחה לאישור</button>
     </dialog>
     <div
       id="messages"
@@ -136,6 +166,6 @@
       ><button id="close-message" class="icon-button" aria-label="סגירת הודעה">
         ×
       </button>
-    </div>
+    </div>
   </body>
 </html>
